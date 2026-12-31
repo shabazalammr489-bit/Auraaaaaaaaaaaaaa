@@ -383,10 +383,10 @@ object AuraFlashUsage {
     private suspend fun increment(path: String, amounts: Map<String, Long>) {
         AuraRealtimeDatabase.transact(AuraRealtimeDatabase.reference(path)) { currentData ->
             val old = currentData.value as? Map<*, *> ?: emptyMap<Any?, Any?>()
-            val updated = old.entries.mapNotNull { (key, value) ->
-                (key as? String)?.let { it to value }
+            val updated = mutableMapOf<String, Any?>()
+            old.forEach { (key, value) ->
+                if (key is String) updated[key] = value
             }
-                .toMutableMap()
             amounts.forEach { (key, amount) ->
                 updated[key] = ((updated[key] as? Number)?.toLong() ?: 0L) + amount
             }
