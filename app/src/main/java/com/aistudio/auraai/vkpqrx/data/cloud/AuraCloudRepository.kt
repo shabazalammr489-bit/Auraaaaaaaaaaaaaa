@@ -1,5 +1,7 @@
 package Shabaz.aura.ai.data.cloud
 
+import android.util.Log
+import com.google.firebase.functions.FirebaseFunctionsException
 import com.google.firebase.database.ServerValue
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -151,7 +153,7 @@ class AuraCloudRepository {
                     "updatedAt" to ServerValue.TIMESTAMP,
                 ),
             )
-            runCatching { AuraTokenCloudRepository().ensureWalletAndCheckReset(uid) }
+            verifyWalletAfterProfileSync(uid)
             return
         }
         val patch = linkedMapOf<String, Any>(
@@ -163,13 +165,21 @@ class AuraCloudRepository {
             "updatedAt" to ServerValue.TIMESTAMP,
         )
         AuraRealtimeDatabase.write(path, patch)
-        runCatching { AuraTokenCloudRepository().ensureWalletAndCheckReset(uid) }
+        verifyWalletAfterProfileSync(uid)
+    }
+
+    private suspend fun verifyWalletAfterProfileSync(uid: String) {
+        try {
+            AuraTokenCloudRepository().ensureWalletAndCheckReset(uid)
+        } catch (error: Exception) {
+            Log.w("AuraCloudRepository", "Could not initialize or verify the RTDB token wallet after profile sync.", error)
+        }
     }
 
     suspend fun profile(uid: String): UserProfile? =
         AuraRealtimeDatabase.read(FirebaseContract.Paths.user(uid))?.toProfile(uid)
 
-    suspend fun aiAccess(uid: String, nowMillis: Long = System.currentTimeMillis()): AiAccess {
+    suspend fun aiAccess(uid: String): AiAccess {
         val user = try {
             AuraRealtimeDatabase.read(FirebaseContract.Paths.user(uid))
         } catch (_: Exception) {
@@ -201,11 +211,23 @@ class AuraCloudRepository {
         // Enforce 3-bucket wallet (Daily Free 10 Lakh / 24h + Bonus + Paid) using verified server time
         val (wallet, verifiedNowMs) = try {
             AuraTokenCloudRepository().ensureWalletAndCheckResetWithServerTime(uid)
-        } catch (_: Exception) {
-            return AiAccess(false, "Unable to verify your daily 24-hour token limit. Please check your connection and try again.")
+        } catch (error: Exception) {
+            val functionCode = (error as? FirebaseFunctionsException)?.code?.name
+            Log.e(
+                "AuraCloudRepository",
+                "RTDB wallet verification callable failed${functionCode?.let { " ($it)" }.orEmpty()}.",
+                error,
+            )
+            val message = when (functionCode) {
+                "NOT_FOUND" -> "The token verification service is not deployed. The app owner must deploy the Firebase Functions and Realtime Database rules."
+                "UNAUTHENTICATED" -> "Your Firebase sign-in expired. Sign out and sign in again to verify your token wallet."
+                "PERMISSION_DENIED" -> "Firebase rejected this wallet verification request. Check that you are signed in to the correct account."
+                "UNAVAILABLE", "DEADLINE_EXCEEDED" -> "Firebase token verification is temporarily unavailable. Check your connection and try again."
+                else -> "Unable to verify your token wallet with Firebase${functionCode?.let { " ($it)" }.orEmpty()}. Check your connection or contact the app owner."
+            }
+            return AiAccess(false, message)
         }
-        val effectiveNow = maxOf(verifiedNowMs, nowMillis).takeIf { verifiedNowMs > 0L } ?: verifiedNowMs
-        val checkNow = if (verifiedNowMs > 0L) verifiedNowMs else effectiveNow
+        val checkNow = verifiedNowMs
         val totalAvailable = wallet.totalAvailable(checkNow)
         val cycleUsed = wallet.freeUsedInCycle
         if (totalAvailable <= 0L) {
@@ -602,7 +624,7 @@ class AuraCloudRepository {
             wallet = (this["wallet"].asStringMap() ?: this).let { wallet ->
                 TokenWallet(
                     freeAllowance = wallet.longValue("freeAllowance") ?: AuraTokenPolicy.DEFAULT_FREE_DAILY_TOKENS,
-                    freeRemaining = wallet.longValue("freeRemaining") ?: AuraTokenPolicy.DEFAULT_FREE_DAILY_TOKENS,
+                    freeRemaining = wallet.longValue("freeRemaining") ?: 0L,
                     freeUsedInCycle = wallet.longValue("freeUsedInCycle") ?: 0L,
                     cycleStartedAt = wallet.longValue("cycleStartedAt") ?: 0L,
                     nextResetAt = wallet.longValue("nextResetAt") ?: 0L,

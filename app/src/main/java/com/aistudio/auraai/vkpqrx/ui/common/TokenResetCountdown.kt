@@ -8,6 +8,7 @@ import kotlinx.coroutines.delay
 
 @Composable
 internal fun tokenResetCountdownText(nextResetAt: Long): String {
+    if (nextResetAt <= 0L) return "Waiting for Firebase wallet verification"
     val now by produceState(System.currentTimeMillis(), nextResetAt) {
         while (nextResetAt > 0L) {
             val current = System.currentTimeMillis()

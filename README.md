@@ -38,3 +38,14 @@ Follow [`migration/README.md`](migration/README.md) to back up, migrate, verify,
 and Functions, and roll back safely. Keep the Firestore export and source data until verification
 is complete. Publish RTDB rules and Functions before installing the updated APK; building the APK
 does not deploy Firebase configuration or rules.
+
+For the Aura Firebase project, after reviewing the RTDB rules and completing any required legacy
+data migration, sign in with Firebase CLI and deploy only the RTDB rules and trusted Functions:
+
+```sh
+firebase login
+firebase deploy --only database,functions --project aura-harness-447b6
+```
+
+This deploy does not publish Firestore rules or delete Firestore data. Confirm that
+`ensureWalletAndCheckReset` is deployed in `us-central1` before testing token access in the app.

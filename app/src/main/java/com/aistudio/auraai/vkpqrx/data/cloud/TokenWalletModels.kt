@@ -83,7 +83,7 @@ enum class TokenTransactionType(val key: String, val label: String) {
 
 data class TokenWallet(
     val freeAllowance: Long = AuraTokenPolicy.DEFAULT_FREE_DAILY_TOKENS,
-    val freeRemaining: Long = AuraTokenPolicy.DEFAULT_FREE_DAILY_TOKENS,
+    val freeRemaining: Long = 0L,
     val freeUsedInCycle: Long = 0L,
     val cycleStartedAt: Long = 0L,
     val nextResetAt: Long = 0L,

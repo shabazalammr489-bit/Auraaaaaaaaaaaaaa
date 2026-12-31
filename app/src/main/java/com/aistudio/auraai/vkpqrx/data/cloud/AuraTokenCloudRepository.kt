@@ -523,7 +523,7 @@ private fun walletFromMap(data: Map<String, Any?>): TokenWallet {
         .coerceAtLeast(0L)
     return TokenWallet(
         freeAllowance = allowance,
-        freeRemaining = (data[FirebaseContract.Wallet.FREE_REMAINING].asLongOrNull() ?: allowance).coerceAtLeast(0L),
+        freeRemaining = (data[FirebaseContract.Wallet.FREE_REMAINING].asLongOrNull() ?: 0L).coerceAtLeast(0L),
         freeUsedInCycle = data[FirebaseContract.Wallet.FREE_USED_IN_CYCLE].asLong(),
         cycleStartedAt = data[FirebaseContract.Wallet.CYCLE_STARTED_AT].asLong(),
         nextResetAt = data[FirebaseContract.Wallet.NEXT_RESET_AT].asLong(),
