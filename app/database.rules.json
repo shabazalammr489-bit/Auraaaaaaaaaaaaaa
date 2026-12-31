@@ -1,0 +1,289 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      ".read": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true || root.child('adminSystem/owner/admins/' + auth.uid + '/status').val() == 'active')",
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true || root.child('adminSystem/owner/admins/' + auth.uid + '/status').val() == 'active')",
+        "uid": { ".write": "auth != null && auth.uid == $uid && newData.val() == auth.uid", ".validate": "newData.isString()" },
+        "email": { ".write": "auth != null && auth.uid == $uid", ".validate": "newData.isString()" },
+        "displayName": { ".write": "auth != null && auth.uid == $uid", ".validate": "newData.isString()" },
+        "photoUrl": { ".write": "auth != null && auth.uid == $uid", ".validate": "newData.isString()" },
+        "lastLoginAt": { ".write": "auth != null && auth.uid == $uid", ".validate": "newData.isNumber()" },
+        "updatedAt": { ".write": "auth != null && auth.uid == $uid", ".validate": "newData.isNumber()" },
+        "lastUsageAt": { ".write": "auth != null && auth.uid == $uid", ".validate": "newData.isNumber()" },
+        "totalRequests": { ".write": "auth != null && auth.uid == $uid", ".validate": "newData.isNumber() && newData.val() >= 0" },
+        "totalInputTokens": { ".write": "auth != null && auth.uid == $uid", ".validate": "newData.isNumber() && newData.val() >= 0" },
+        "totalOutputTokens": { ".write": "auth != null && auth.uid == $uid", ".validate": "newData.isNumber() && newData.val() >= 0" },
+        "failedRequests": { ".write": "auth != null && auth.uid == $uid", ".validate": "newData.isNumber() && newData.val() >= 0" },
+        "wallet": {
+          ".read": "auth != null && (auth.uid == $uid || auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true || root.child('adminSystem/owner/admins/' + auth.uid + '/status').val() == 'active')",
+          ".write": false
+        },
+        "usage": {
+          ".read": "auth != null && (auth.uid == $uid || auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true || root.child('adminSystem/owner/admins/' + auth.uid + '/status').val() == 'active')",
+          "$date": {
+            ".write": false,
+            ".validate": "newData.hasChildren(['totalTokens', 'requests']) && newData.child('totalTokens').isNumber() && newData.child('requests').isNumber()"
+          }
+        },
+        "usage_total": {
+          ".read": "auth != null && (auth.uid == $uid || auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true || root.child('adminSystem/owner/admins/' + auth.uid + '/status').val() == 'active')",
+          "$scope": {
+            ".write": false,
+            ".validate": "newData.hasChildren(['lifetimeTokens', 'lifetimeRequests']) && newData.child('lifetimeTokens').isNumber() && newData.child('lifetimeRequests').isNumber()"
+          }
+        },
+        "usage_events": {
+          ".read": "auth != null && (auth.uid == $uid || auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true || root.child('adminSystem/owner/admins/' + auth.uid + '/status').val() == 'active')",
+          "$eventId": {
+            ".write": false,
+            ".validate": "newData.hasChildren(['userId', 'timestamp', 'totalTokens', 'success']) && newData.child('timestamp').isNumber() && newData.child('totalTokens').isNumber() && newData.child('success').isBoolean()"
+          }
+        }
+      }
+    },
+    "tokenTransactions": {
+      ".read": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true || root.child('adminSystem/owner/admins/' + auth.uid + '/status').val() == 'active' || query.orderByChild == 'uid' && query.equalTo == auth.uid)",
+      ".write": false,
+      ".indexOn": ["uid"]
+    },
+    "usageEvents": {
+      ".read": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true || root.child('adminSystem/owner/admins/' + auth.uid + '/status').val() == 'active' || query.orderByChild == 'uid' && query.equalTo == auth.uid)",
+      ".write": false,
+      ".indexOn": ["uid", "clientCreatedAt", "status"],
+      "$eventId": {
+        ".write": false,
+        ".validate": "newData.hasChildren(['uid', 'model', 'provider', 'totalTokens', 'status', 'clientCreatedAt']) && newData.child('model').isString() && newData.child('provider').isString() && newData.child('totalTokens').isNumber() && newData.child('totalTokens').val() >= 0 && newData.child('status').isString() && newData.child('clientCreatedAt').isNumber()"
+      }
+    },
+    "userNotifications": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true || root.child('adminSystem/owner/admins/' + auth.uid + '/status').val() == 'active')",
+        "items": {
+          "$notificationId": {
+            ".write": "auth != null && auth.uid == $uid && !newData.exists()",
+            "inAppShown": {
+              ".write": "auth != null && auth.uid == $uid && data.exists() && newData.val() == true",
+              ".validate": "newData.val() == true"
+            },
+            "read": {
+              ".write": "auth != null && auth.uid == $uid && data.exists() && newData.val() == true",
+              ".validate": "newData.val() == true"
+            },
+            "dismissed": {
+              ".write": "auth != null && auth.uid == $uid && data.exists() && newData.val() == true",
+              ".validate": "newData.val() == true"
+            },
+            "shownAt": { ".write": "auth != null && auth.uid == $uid && data.exists()", ".validate": "newData.isNumber()" },
+            "readAt": { ".write": "auth != null && auth.uid == $uid && data.exists()", ".validate": "newData.isNumber()" },
+            "dismissedAt": { ".write": "auth != null && auth.uid == $uid && data.exists()", ".validate": "newData.isNumber()" }
+          }
+        }
+      }
+    },
+    "notifications": {
+      ".read": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true || root.child('adminSystem/owner/admins/' + auth.uid + '/status').val() == 'active' || query.orderByChild == 'targetUserId' && query.equalTo == auth.uid)",
+      ".write": false,
+      ".indexOn": ["targetUserId"]
+    },
+    "accountAppeals": {
+      ".read": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true || root.child('adminSystem/owner/admins/' + auth.uid + '/status').val() == 'active' || query.orderByChild == 'userId' && query.equalTo == auth.uid)",
+      ".write": false,
+      ".indexOn": ["userId"],
+      "$appealId": {
+        ".read": "auth != null && (data.child('userId').val() == auth.uid || auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true || root.child('adminSystem/owner/admins/' + auth.uid + '/status').val() == 'active')",
+        ".write": "auth != null && auth.token.email_verified == true && !data.exists() && newData.child('userId').val() == auth.uid && newData.child('verifiedEmail').val() == auth.token.email && newData.child('status').val() == 'pending'",
+        ".validate": "newData.hasChildren(['userId', 'fullName', 'verifiedEmail', 'message', 'status', 'createdAt']) && newData.child('fullName').isString() && newData.child('message').isString() && newData.child('message').val().length >= 10 && newData.child('message').val().length <= 1500 && newData.child('status').val() == 'pending'"
+      }
+    },
+    "diagnostics": {
+      ".read": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true || root.child('adminSystem/owner/admins/' + auth.uid + '/status').val() == 'active')",
+      ".write": false,
+      "reports": {
+        ".read": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true || root.child('adminSystem/owner/admins/' + auth.uid + '/status').val() == 'active')",
+        ".write": false
+      },
+      "groups": {
+        ".read": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true || root.child('adminSystem/owner/admins/' + auth.uid + '/status').val() == 'active')",
+        ".write": false
+      },
+      "support_messages": {
+        ".read": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true || root.child('adminSystem/owner/admins/' + auth.uid + '/status').val() == 'active')",
+        ".write": false
+      }
+    },
+    "riskSignals": {
+      ".read": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true || root.child('adminSystem/owner/admins/' + auth.uid + '/status').val() == 'active')",
+      ".write": false
+    },
+    "userRiskProfiles": {
+      ".read": false,
+      ".write": false
+    },
+    "adminSystem": {
+      ".read": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true || root.child('adminSystem/owner/admins/' + auth.uid + '/status').val() == 'active')",
+      ".write": false
+    },
+    "admin": {
+      "feature_locks": {
+        ".read": "auth != null",
+        ".write": false,
+        "$featureId": {
+          ".validate": "newData.hasChildren(['locked', 'reason', 'message', 'updatedAt', 'updatedBy']) && newData.child('locked').isBoolean() && newData.child('reason').isString() && (newData.child('reason').val() == 'development' || newData.child('reason').val() == 'unavailable' || newData.child('reason').val() == 'maintenance' || newData.child('reason').val() == 'restricted') && newData.child('message').isString() && newData.child('message').val().length <= 500 && newData.child('updatedAt').isNumber() && newData.child('updatedBy').isString()"
+        }
+      },
+      "config": {
+        ".read": "auth != null",
+        ".write": false
+      },
+      "announcements": {
+        ".read": "auth != null",
+        ".write": false
+      },
+      "audit": {
+        ".read": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true || auth.token.email_verified == true && root.child('adminSystem/owner/admins/' + auth.uid + '/status').val() == 'active')",
+        ".write": false
+      },
+      "user_controls": {
+        "$uid": {
+          ".read": "auth != null && (auth.uid == $uid || auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true || auth.token.email_verified == true && root.child('adminSystem/owner/admins/' + auth.uid + '/status').val() == 'active')",
+          ".write": false,
+          "adminNotice": {
+            ".write": "auth != null && auth.uid == $uid && (!newData.exists() || newData.val() == '')"
+          },
+          "adminNoticeAt": {
+            ".write": "auth != null && auth.uid == $uid && (!newData.exists() || newData.val() == 0)"
+          },
+          "seenBroadcasts": {
+            "$key": {
+              ".write": "auth != null && auth.uid == $uid && newData.isNumber()"
+            }
+          }
+        }
+      },
+      "user_notifications": {
+        "$uid": {
+          ".read": "auth != null && (auth.uid == $uid || ((auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true)))",
+          "$notifId": {
+            ".write": false
+          }
+        }
+      },
+      "appeals": {
+        ".read": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true || auth.token.email_verified == true && root.child('adminSystem/owner/admins/' + auth.uid + '/status').val() == 'active')",
+        ".write": false
+      }
+    },
+    "support": {
+      "settings": {
+        ".read": "auth != null",
+        ".write": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true)",
+        "permissions": {
+          "text": { ".validate": "newData.isBoolean()" },
+          "voice": { ".validate": "newData.isBoolean()" },
+          "files": { ".validate": "newData.isBoolean()" },
+          "images": { ".validate": "newData.isBoolean()" },
+          "zip": { ".validate": "newData.isBoolean()" },
+          "updatedAt": { ".validate": "newData.isNumber()" },
+          "updatedBy": { ".validate": "newData.isString()" }
+        },
+        "availability": {
+          "online": { ".validate": "newData.isBoolean()" },
+          "updatedAt": { ".validate": "newData.isNumber()" },
+          "updatedBy": { ".validate": "newData.isString()" }
+        }
+      },
+      "permissionLogs": {
+        ".read": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true)",
+        "$logId": {
+          ".write": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true)",
+          ".validate": "newData.hasChildren(['adminId', 'permission', 'oldValue', 'newValue', 'timestamp']) && newData.child('adminId').isString() && newData.child('permission').isString() && newData.child('oldValue').isBoolean() && newData.child('newValue').isBoolean() && newData.child('timestamp').isNumber()"
+        }
+      },
+      "conversations": {
+        ".read": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true)",
+        "$conversationId": {
+          ".read": "auth != null && (auth.uid == $conversationId || ((auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true)))",
+          ".write": "auth != null && (((auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true)) || (auth.uid == $conversationId && newData.exists() && newData.child('userId').val() == auth.uid))",
+          ".validate": "newData.hasChildren(['userId', 'updatedAt']) && newData.child('userId').val() == $conversationId && newData.child('updatedAt').isNumber() && (!newData.child('status').exists() || newData.child('status').val() == 'open' || newData.child('status').val() == 'resolved' || newData.child('status').val() == 'pending') && (((auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true)) || (!data.child('status').exists() && (!newData.child('status').exists() || newData.child('status').val() == 'open')) || (data.child('status').exists() && newData.child('status').val() == data.child('status').val())) && (!newData.child('lastMessage').exists() || (newData.child('lastMessage').isString() && newData.child('lastMessage').val().length <= 500))"
+        }
+      },
+      "messages": {
+        "$conversationId": {
+          ".read": "auth != null && (auth.uid == $conversationId || ((auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true)))",
+          "$messageId": {
+            ".write": "auth != null && ((((auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true)) && newData.exists() && (data.exists() || (newData.child('senderId').val() == auth.uid && newData.child('senderRole').val() == 'admin'))) || (auth.uid == $conversationId && !data.exists() && newData.exists() && newData.child('senderId').val() == auth.uid && newData.child('senderRole').val() == 'user' && root.child('support/settings/availability/online').val() != false && ((newData.child('type').val() == 'text' && root.child('support/settings/permissions/text').val() != false) || (newData.child('type').val() == 'voice' && root.child('support/settings/permissions/voice').val() == true) || (newData.child('type').val() == 'image' && root.child('support/settings/permissions/images').val() == true) || (newData.child('type').val() == 'zip' && root.child('support/settings/permissions/zip').val() == true) || ((newData.child('type').val() == 'pdf' || newData.child('type').val() == 'word' || newData.child('type').val() == 'spreadsheet' || newData.child('type').val() == 'file') && root.child('support/settings/permissions/files').val() == true))))",
+            ".validate": "newData.hasChildren(['senderId', 'senderRole', 'type', 'createdAt', 'deliveryStatus']) && newData.child('senderId').isString() && (newData.child('senderRole').val() == 'user' || newData.child('senderRole').val() == 'admin') && (newData.child('type').val() == 'text' || newData.child('type').val() == 'voice' || newData.child('type').val() == 'image' || newData.child('type').val() == 'pdf' || newData.child('type').val() == 'word' || newData.child('type').val() == 'spreadsheet' || newData.child('type').val() == 'zip' || newData.child('type').val() == 'file') && (newData.child('type').val() == 'text' || newData.child('attachment').exists()) && newData.child('createdAt').isNumber() && (!newData.child('text').exists() || (newData.child('text').isString() && newData.child('text').val().length <= 8000)) && (!newData.child('attachment').exists() || (newData.child('attachment/storagePath').isString() && newData.child('attachment/storagePath').val().beginsWith('support_attachments/' + $conversationId + '/') && !newData.child('attachment/storagePath').val().contains('..') && newData.child('attachment/sizeBytes').isNumber() && newData.child('attachment/sizeBytes').val() > 0 && newData.child('attachment/sizeBytes').val() <= 26214400))",
+            "deliveryStatus": {
+              ".write": "auth != null && data.exists() && ((auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true) || (auth.uid == $conversationId && data.child('senderRole').val() == 'admin' && (newData.val() == 'delivered' || newData.val() == 'read')))",
+              ".validate": "newData.val() == 'sending' || newData.val() == 'uploading' || newData.val() == 'sent' || newData.val() == 'delivered' || newData.val() == 'read' || newData.val() == 'failed'"
+            }
+          }
+        }
+      }
+    },
+    "app_updates": {
+      "latest": {
+        ".read": "auth != null",
+        ".write": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true)",
+        ".validate": "!newData.exists() || (newData.hasChildren(['id', 'versionCode', 'versionName', 'packageName', 'sha256', 'signingCertSha256', 'sizeBytes', 'storagePath', 'downloadUrl', 'mandatory', 'enabled', 'publishedAt', 'publishedBy']) && newData.child('id').isString() && newData.child('versionCode').isNumber() && newData.child('versionCode').val() > 0 && newData.child('versionName').isString() && newData.child('versionName').val().length > 0 && newData.child('packageName').val() == 'shabaz.aura.com' && newData.child('sha256').isString() && newData.child('sha256').val().length == 64 && newData.child('signingCertSha256').isString() && newData.child('signingCertSha256').val().length == 64 && newData.child('sizeBytes').isNumber() && newData.child('sizeBytes').val() > 0 && newData.child('sizeBytes').val() <= 536870912 && newData.child('storagePath').isString() && newData.child('storagePath').val().beginsWith('app_releases/') && newData.child('downloadUrl').isString() && newData.child('downloadUrl').val().beginsWith('https://') && newData.child('mandatory').isBoolean() && newData.child('enabled').isBoolean() && newData.child('publishedAt').isNumber() && newData.child('publishedBy').val() == 'mrshabazalam123@gmail.com' && (!newData.child('minSupportedVersionCode').exists() || newData.child('minSupportedVersionCode').isNumber()) && (!newData.child('changelog').exists() || (newData.child('changelog').isString() && newData.child('changelog').val().length <= 8000)))"
+      },
+      "releases": {
+        ".read": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true)",
+        "$releaseId": {
+          ".write": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true)",
+          ".validate": "!newData.exists() || (newData.hasChildren(['id', 'versionCode', 'versionName', 'packageName', 'sha256', 'signingCertSha256', 'sizeBytes', 'storagePath', 'downloadUrl', 'mandatory', 'enabled', 'publishedAt', 'publishedBy']) && newData.child('id').val() == $releaseId && newData.child('versionCode').isNumber() && newData.child('versionCode').val() > 0 && newData.child('versionName').isString() && newData.child('versionName').val().length > 0 && newData.child('packageName').val() == 'shabaz.aura.com' && newData.child('sha256').isString() && newData.child('sha256').val().length == 64 && newData.child('signingCertSha256').isString() && newData.child('signingCertSha256').val().length == 64 && newData.child('sizeBytes').isNumber() && newData.child('sizeBytes').val() > 0 && newData.child('sizeBytes').val() <= 536870912 && newData.child('storagePath').isString() && newData.child('storagePath').val().beginsWith('app_releases/') && newData.child('downloadUrl').isString() && newData.child('downloadUrl').val().beginsWith('https://') && newData.child('mandatory').isBoolean() && newData.child('enabled').isBoolean() && newData.child('publishedAt').isNumber() && newData.child('publishedBy').val() == 'mrshabazalam123@gmail.com' && (!newData.child('minSupportedVersionCode').exists() || newData.child('minSupportedVersionCode').isNumber()) && (!newData.child('changelog').exists() || (newData.child('changelog').isString() && newData.child('changelog').val().length <= 8000)))"
+        }
+      }
+    },
+    "app_config": {
+      "active_theme": {
+        ".read": "auth != null",
+        ".write": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true)",
+        ".validate": "newData.hasChildren(['theme_id', 'theme_type', 'theme_version', 'updated_at', 'updated_by']) && newData.child('theme_id').isString() && newData.child('theme_id').val().length > 0 && newData.child('theme_type').isString() && newData.child('theme_version').isNumber() && newData.child('theme_version').val() >= 1 && newData.child('updated_at').isNumber() && newData.child('updated_by').val() == 'mrshabazalam123@gmail.com'"
+      }
+    },
+    "theme_settings": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true)",
+      ".validate": "newData.hasChildren(['auto_monthly_enabled', 'manual_override', 'default_monthly_theme_id', 'festival_priority', 'timezone']) && newData.child('auto_monthly_enabled').isBoolean() && newData.child('manual_override').isBoolean() && newData.child('default_monthly_theme_id').isString() && newData.child('festival_priority').isString() && newData.child('timezone').isString()"
+    },
+    "themes": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true)",
+      "monthly": {
+        "$themeId": {
+          ".validate": "!newData.exists() || (newData.hasChildren(['id', 'name', 'category', 'light_colors', 'dark_colors', 'styling']) && newData.child('name').isString() && newData.child('name').val().length > 0)"
+        }
+      },
+      "festivals": {
+        "$themeId": {
+          ".validate": "!newData.exists() || (newData.hasChildren(['id', 'name', 'category', 'light_colors', 'dark_colors', 'styling']) && newData.child('name').isString() && newData.child('name').val().length > 0)"
+        }
+      }
+    },
+    "saved_custom_themes": {
+      ".read": "auth != null",
+      "$themeId": {
+        ".write": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true)",
+        ".validate": "!newData.exists() || (newData.hasChildren(['id', 'name', 'category', 'light_colors', 'dark_colors', 'styling']) && newData.child('name').isString() && newData.child('name').val().length > 0)"
+      }
+    },
+    "scheduled_themes": {
+      ".read": "auth != null",
+      "$scheduleId": {
+        ".write": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true)",
+        ".validate": "!newData.exists() || (newData.hasChildren(['id', 'festival_name', 'theme_id', 'start_at', 'end_at', 'priority']) && newData.child('festival_name').isString() && newData.child('festival_name').val().length > 0 && newData.child('theme_id').isString() && newData.child('start_at').isNumber() && newData.child('end_at').isNumber() && newData.child('end_at').val() > newData.child('start_at').val())"
+      }
+    },
+    "theme_history": {
+      ".read": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true)",
+      "$historyId": {
+        ".write": "auth != null && (auth.token.email == 'mrshabazalam123@gmail.com' && auth.token.email_verified == true)",
+        ".validate": "!newData.exists() || (newData.hasChildren(['id', 'previous_theme_id', 'new_theme_id', 'new_theme_name', 'admin_email', 'timestamp', 'config_version', 'status']) && newData.child('admin_email').val() == 'mrshabazalam123@gmail.com')"
+      }
+    }
+  }
+}

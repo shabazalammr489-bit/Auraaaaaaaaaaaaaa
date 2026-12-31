@@ -1,0 +1,353 @@
+{
+  "version": 1,
+  "projectId": "aura-harness-447b6",
+  "databaseUrl": "https://aura-harness-447b6-default-rtdb.firebaseio.com",
+  "functionsRegion": "us-central1",
+  "adminPermissions": {
+    "walletManage": "tokens.wallet.manage"
+  },
+  "paths": {
+    "users": "users",
+    "user": "users/{uid}",
+    "wallet": "users/{uid}/wallet",
+    "userUsageRoot": "users/{uid}/usage",
+    "userUsageEventsRoot": "users/{uid}/usage_events",
+    "dailyUsage": "users/{uid}/usage/{date}",
+    "userUsageTotals": "users/{uid}/usage_total/all",
+    "usageEvents": "users/{uid}/usage_events",
+    "globalUsageEvents": "usageEvents",
+    "userNotificationsRoot": "userNotifications",
+    "tokenTransactions": "tokenTransactions",
+    "legacyWallets": "tokenTransactions/wallets/byUser",
+    "tokenTransaction": "tokenTransactions/{transactionId}",
+    "userTokenTransactions": "tokenTransactions/users/byUser/{uid}/transactions",
+    "userDailyTokenUsageRoot": "tokenTransactions/usage/byUser/{uid}/daily",
+    "dailyTokenUsage": "tokenTransactions/usage/byUser/{uid}/daily/{date}",
+    "globalDailyTokenUsageRoot": "tokenTransactions/usage/global/daily",
+    "globalDailyTokenUsage": "tokenTransactions/usage/global/daily/{date}",
+    "userNotifications": "userNotifications/{uid}/items",
+    "notification": "userNotifications/{uid}/items/{notificationId}",
+    "accountAppeals": "accountAppeals",
+    "accountAppeal": "accountAppeals/{appealId}",
+    "riskSignals": "riskSignals",
+    "riskSignal": "riskSignals/{signalId}",
+    "userRiskProfiles": "userRiskProfiles",
+    "userRiskProfile": "userRiskProfiles/{uid}",
+    "adminSystem": "adminSystem",
+    "adminOwner": "adminSystem/owner",
+    "adminAdmins": "adminSystem/owner/admins",
+    "adminRoles": "adminSystem/owner/roles",
+    "adminInvitations": "adminSystem/owner/invitations",
+    "adminApprovals": "adminSystem/owner/approvals",
+    "adminSecurityAlerts": "adminSystem/owner/securityAlerts",
+    "adminSecuritySettings": "adminSystem/owner/settings/security",
+    "adminRateLimits": "adminSystem/owner/rateLimits",
+    "adminUsage": "adminSystem/owner/usage",
+    "adminConfig": "admin/config/{key}",
+    "adminConfigRoot": "admin/config",
+    "adminAnnouncements": "admin/announcements",
+    "adminAnnouncement": "admin/announcements/{id}",
+    "adminFeatureLocks": "admin/feature_locks",
+    "adminFeatureLock": "admin/feature_locks/{featureKey}",
+    "adminUserControlsRoot": "admin/user_controls",
+    "adminUserControls": "admin/user_controls/{uid}",
+    "accountDeletionLog": "accountDeletionLog",
+    "adminAudit": "admin/audit",
+    "adminAuditEntry": "admin/audit/{eventId}",
+    "diagnosticReports": "diagnostics/reports",
+    "diagnosticReport": "diagnostics/reports/{reportId}",
+    "diagnosticGroups": "diagnostics/groups",
+    "diagnosticGroup": "diagnostics/groups/{signature}",
+    "diagnosticSupportMessages": "diagnostics/support_messages",
+    "diagnosticSupportMessage": "diagnostics/support_messages/{messageId}",
+    "referralCodes": "referralCodes",
+    "referralCode": "referralCodes/{code}",
+    "referralsByReferredUid": "referrals/byReferredUid",
+    "referralByReferredUid": "referrals/byReferredUid/{referredUid}",
+    "referralsByInviterUid": "referrals/byInviterUid",
+    "referralsForInviter": "referrals/byInviterUid/{inviterUid}/referrals",
+    "referralForInviter": "referrals/byInviterUid/{inviterUid}/referrals/{referredUid}"
+  },
+  "wallet": {
+    "balanceFields": [
+      "freeAllowance",
+      "freeRemaining",
+      "freeUsedInCycle",
+      "cycleStartedAt",
+      "nextResetAt",
+      "referralBalance",
+      "bonusBalance",
+      "bonusExpiresAt",
+      "paidBalance",
+      "totalReferralGranted",
+      "totalReferralConsumed",
+      "totalPaidGranted",
+      "totalPaidConsumed",
+      "totalBonusGranted",
+      "totalBonusConsumed",
+      "totalFreeConsumed",
+      "totalAdminGranted",
+      "totalAdminDeducted"
+    ],
+    "fields": {
+      "freeAllowance": "nonNegativeInteger",
+      "freeRemaining": "nonNegativeInteger",
+      "freeUsedInCycle": "nonNegativeInteger",
+      "cycleStartedAt": "epochMilliseconds",
+      "nextResetAt": "epochMilliseconds",
+      "referralBalance": "nonNegativeInteger",
+      "bonusBalance": "nonNegativeInteger",
+      "bonusExpiresAt": "epochMilliseconds",
+      "paidBalance": "nonNegativeInteger",
+      "totalReferralGranted": "nonNegativeInteger",
+      "totalReferralConsumed": "nonNegativeInteger",
+      "totalPaidGranted": "nonNegativeInteger",
+      "totalPaidConsumed": "nonNegativeInteger",
+      "totalBonusGranted": "nonNegativeInteger",
+      "totalBonusConsumed": "nonNegativeInteger",
+      "totalFreeConsumed": "nonNegativeInteger",
+      "totalAdminGranted": "nonNegativeInteger",
+      "totalAdminDeducted": "nonNegativeInteger",
+      "updatedAt": "epochMilliseconds",
+      "updatedBy": "string"
+    },
+    "defaultFreeAllowance": 1000000,
+    "resetPeriodMs": 86400000,
+    "autoConsumptionOrder": [
+      "freeRemaining",
+      "referralBalance",
+      "bonusBalance",
+      "paidBalance"
+    ],
+    "bonusExpiration": "bonusBalance is zeroed on the first server operation at or after bonusExpiresAt",
+    "reset": "freeRemaining is restored to freeAllowance every 86400000 server milliseconds from the persisted nextResetAt"
+  },
+  "referrals": {
+    "rewardTokensPerUser": 500000,
+    "rewardExpiresAt": null,
+    "eligibility": "The referred user applies a valid code before any successful token-consuming AI request; both users are rewarded atomically when that first request is successfully charged.",
+    "codePattern": "^[A-F0-9]{12}$",
+    "oneReferralPerUid": true,
+    "selfReferral": "Rejected by UID and matching verified email.",
+    "claimStatuses": [
+      "pending",
+      "rewarded"
+    ]
+  },
+  "errors": {
+    "unauthenticated": "Caller has no valid Firebase Authentication identity.",
+    "invalid-argument": "Request fields or values do not match the callable contract.",
+    "permission-denied": "Caller is not authorized for this operation.",
+    "failed-precondition": "Request is valid but current account or workflow state forbids it.",
+    "not-found": "A requested record or target does not exist.",
+    "already-exists": "An idempotency key or unique record conflicts with a prior request.",
+    "resource-exhausted": "A configured limit or retry budget was exceeded.",
+    "aborted": "An RTDB transaction could not commit after contention retries.",
+    "internal": "An unexpected server-side failure occurred.",
+    "unavailable": "The Firebase callable service is temporarily unavailable."
+  },
+  "commonCallableErrors": [
+    "unauthenticated",
+    "invalid-argument",
+    "resource-exhausted",
+    "internal",
+    "unavailable"
+  ],
+  "callables": {
+    "claimHeadOwner": {
+      "request": {"required": {}, "optional": {}},
+      "response": {"isOwner": "boolean", "uid": "string", "tokenRefreshRequired": "boolean"},
+      "errors": ["unauthenticated", "permission-denied", "resource-exhausted", "internal", "unavailable"]
+    },
+    "getMyAdminAccess": {
+      "request": {"required": {}, "optional": {}},
+      "response": {"authorized": "boolean", "invitationAvailable": "boolean", "isOwner": "boolean", "uid": "string", "status": "string", "displayName": "string", "email": "string", "roleId": "string", "roleName": "string", "permissions": "string[]", "approvalPolicy": "object", "emergencyLockdown": "boolean"},
+      "errors": ["unauthenticated", "resource-exhausted", "internal", "unavailable"]
+    },
+    "getAdminConsoleSnapshot": {
+      "request": {"required": {}, "optional": {"pageSize": "integer", "adminCursor": "string"}},
+      "response": {"admins": "object[]", "nextAdminCursor": "string", "roles": "object[]", "invitations": "object[]", "approvals": "object[]", "audit": "object[]", "securityAlerts": "object[]", "activeAdminCount": "integer", "pendingApprovalCount": "integer", "newSecurityAlertCount": "integer", "settings": "object"},
+      "errors": ["unauthenticated", "permission-denied", "resource-exhausted", "internal", "unavailable"]
+    },
+    "createAdminRole": {
+      "request": {"required": {"name": "string", "permissions": "string[]"}, "optional": {"description": "string"}},
+      "response": {"roleId": "string"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "already-exists", "resource-exhausted", "internal", "unavailable"]
+    },
+    "updateAdminRole": {
+      "request": {"required": {"roleId": "string", "name": "string", "description": "string", "permissions": "string[]"}, "optional": {"status": "active|disabled"}},
+      "response": {"roleId": "string"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "not-found", "already-exists", "resource-exhausted", "internal", "unavailable"]
+    },
+    "createAdminInvitation": {
+      "request": {"required": {"email": "string", "displayName": "string", "roleId": "string"}, "optional": {"description": "string", "permissionOverrides": "object", "expiresAt": "epochMilliseconds", "adminExpiresAt": "epochMilliseconds"}},
+      "response": {"invitationId": "string", "expiresAt": "epochMilliseconds", "status": "pending"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "resource-exhausted", "internal", "unavailable"]
+    },
+    "acceptAdminInvitation": {
+      "request": {"required": {}, "optional": {}},
+      "response": {"accepted": "boolean", "roleName": "string"},
+      "errors": ["unauthenticated", "failed-precondition", "not-found", "already-exists", "resource-exhausted", "internal", "unavailable"]
+    },
+    "revokeAdminInvitation": {
+      "request": {"required": {"invitationId": "string"}, "optional": {}},
+      "response": {"invitationId": "string", "status": "revoked"},
+      "errors": ["unauthenticated", "permission-denied", "not-found", "failed-precondition", "internal", "unavailable"]
+    },
+    "updateAdminAssignment": {
+      "request": {"required": {"adminUid": "string", "roleId": "string"}, "optional": {"displayName": "string", "description": "string", "permissionOverrides": "object", "expiresAt": "epochMilliseconds|null"}},
+      "response": {"adminUid": "string", "roleId": "string"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "not-found", "internal", "unavailable"]
+    },
+    "setAdminStatus": {
+      "request": {"required": {"adminUid": "string", "status": "active|suspended|revoked"}, "optional": {}},
+      "response": {"adminUid": "string", "status": "string"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "not-found", "internal", "unavailable"]
+    },
+    "setAdminApprovalPolicy": {
+      "request": {"required": {"adminUid": "string", "policy": "object"}, "optional": {}},
+      "response": {"adminUid": "string", "policy": "object"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "not-found", "internal", "unavailable"]
+    },
+    "setAdminSecuritySettings": {
+      "request": {"required": {"settings": "object"}, "optional": {}},
+      "response": {"settings": "object"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "resource-exhausted", "internal", "unavailable"]
+    },
+    "setEmergencyLockdown": {
+      "request": {"required": {"enabled": "boolean"}, "optional": {"reason": "string"}},
+      "response": {"emergencyLockdown": "boolean"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "resource-exhausted", "internal", "unavailable"]
+    },
+    "requestAdminAction": {
+      "request": {"required": {"actionType": "string", "targetUid": "string", "reason": "string", "idempotencyKey": "string"}, "optional": {}},
+      "response": {"requestId": "string", "status": "string", "approvalType": "string", "duplicate": "boolean"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "not-found", "already-exists", "resource-exhausted", "internal", "unavailable"]
+    },
+    "submitAdminActionInformation": {
+      "request": {"required": {"requestId": "string", "information": "string"}, "optional": {}},
+      "response": {"requestId": "string", "status": "pending"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "not-found", "resource-exhausted", "internal", "unavailable"]
+    },
+    "reviewAdminAction": {
+      "request": {"required": {"requestId": "string", "decision": "approve|reject|request_info|cancel", "reason": "string"}, "optional": {}},
+      "response": {"requestId": "string", "status": "string"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "not-found", "resource-exhausted", "internal", "unavailable"]
+    },
+    "markAdminNotificationRead": {
+      "request": {"required": {"notificationId": "string"}, "optional": {}},
+      "response": {"read": "boolean"},
+      "errors": ["unauthenticated", "invalid-argument", "not-found", "resource-exhausted", "internal", "unavailable"]
+    },
+    "ensureWalletAndCheckReset": {
+      "request": {"required": {"uid": "string"}, "optional": {}},
+      "response": {"wallet": "Wallet", "serverNowMs": "epochMilliseconds", "duplicate": "boolean"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "resource-exhausted", "internal", "unavailable"]
+    },
+    "consumeTokensIdempotent": {
+      "request": {"required": {"requestId": "string", "uid": "string", "totalTokens": "positiveInteger", "model": "string", "provider": "string", "createdAtMs": "epochMilliseconds"}, "optional": {}},
+      "response": {"consumed": "boolean", "remainingBalance": "nonNegativeInteger", "debits": "object", "transactionId": "string", "referralRewarded": "boolean", "duplicate": "boolean"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "already-exists", "resource-exhausted", "internal", "unavailable"]
+    },
+    "grantTokens": {
+      "request": {"required": {"uid": "string", "category": "bonus|paid", "amount": "positiveInteger", "reason": "string", "adminEmail": "string"}, "optional": {"expiresAtMs": "epochMilliseconds|null", "idempotencyKey": "string"}},
+      "response": {"success": "boolean", "uid": "string", "granted": "positiveInteger", "category": "string", "balance": "nonNegativeInteger", "wallet": "Wallet", "transactionId": "string", "notificationId": "string", "duplicate": "boolean"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "not-found", "already-exists", "resource-exhausted", "internal", "unavailable"]
+    },
+    "deductTokensFromScope": {
+      "request": {"required": {"uid": "string", "scope": "free_daily|referral|bonus|paid", "amount": "positiveInteger", "reason": "string", "adminEmail": "string"}, "optional": {"idempotencyKey": "string"}},
+      "response": {"success": "boolean", "uid": "string", "deducted": "positiveInteger", "scope": "string", "balance": "nonNegativeInteger", "wallet": "Wallet", "transactionId": "string", "notificationId": "string", "duplicate": "boolean"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "not-found", "already-exists", "resource-exhausted", "internal", "unavailable"]
+    },
+    "sendUserNotification": {
+      "request": {"required": {"uid": "string", "title": "string", "message": "string", "type": "string", "adminEmail": "string"}, "optional": {"tokenAmount": "nonNegativeInteger", "deepLink": "string", "idempotencyKey": "string", "metadata": "object"}},
+      "response": {"uid": "string", "notificationId": "string", "sent": "boolean", "duplicate": "boolean"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "not-found", "already-exists", "resource-exhausted", "internal", "unavailable"]
+    },
+    "reviewAccountAppeal": {
+      "request": {"required": {"appealId": "string", "decision": "approve|reject|under_review", "reason": "string"}, "optional": {"unblockUser": "boolean", "adminEmail": "string", "adminResponse": "string"}},
+      "response": {"appealId": "string", "uid": "string", "status": "string", "actionType": "string", "notificationId": "string", "duplicate": "boolean"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "not-found", "resource-exhausted", "internal", "unavailable"]
+    },
+    "recordInstallRiskSignal": {
+      "request": {"required": {"uid": "string", "installHash": "string"}, "optional": {"riskLevel": "low|medium|high|critical", "signals": "string[]", "metadata": "object", "observedAt": "epochMilliseconds", "signalId": "string", "idempotencyKey": "string"}},
+      "response": {"signalId": "string", "recorded": "boolean", "duplicate": "boolean"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "already-exists", "resource-exhausted", "internal", "unavailable"]
+    },
+    "getUserRiskSignal": {
+      "request": {"required": {"uid": "string"}, "optional": {}},
+      "response": {"installHash": "string", "riskScore": "integer", "riskFlags": "string[]", "associatedAccountsCount": "integer", "lastCheckedAt": "epochMilliseconds"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "resource-exhausted", "internal", "unavailable"]
+    },
+    "adminUpdateUser": {
+      "request": {"required": {"uid": "string", "action": "string", "note": "string"}, "optional": {"patch": "object", "adminEmail": "string"}},
+      "response": {"uid": "string", "action": "string", "updated": "boolean"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "not-found", "resource-exhausted", "internal", "unavailable"]
+    },
+    "adminDeleteUserData": {
+      "request": {"required": {"uid": "string", "note": "string"}, "optional": {}},
+      "response": {"uid": "string", "deleted": "boolean", "duplicate": "boolean"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "not-found", "resource-exhausted", "internal", "unavailable"]
+    },
+    "adminSavePlatformSettings": {
+      "request": {"required": {"patch": "object"}, "optional": {"adminEmail": "string"}},
+      "response": {"saved": "boolean", "settings": "object"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "resource-exhausted", "internal", "unavailable"]
+    },
+    "adminSaveRouterConfig": {
+      "request": {"required": {"patch": "object"}, "optional": {"adminEmail": "string"}},
+      "response": {"saved": "boolean", "settings": "object"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "resource-exhausted", "internal", "unavailable"]
+    },
+    "adminSaveAnnouncement": {
+      "request": {"required": {"id": "string", "create": "boolean"}, "optional": {"fields": "object", "adminEmail": "string"}},
+      "response": {"id": "string", "saved": "boolean", "announcement": "object"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "already-exists", "not-found", "resource-exhausted", "internal", "unavailable"]
+    },
+    "adminDeleteAnnouncement": {
+      "request": {"required": {"id": "string"}, "optional": {"adminEmail": "string"}},
+      "response": {"id": "string", "deleted": "boolean"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "not-found", "resource-exhausted", "internal", "unavailable"]
+    },
+    "adminWriteAuditEntry": {
+      "request": {"required": {"action": "string", "target": "string"}, "optional": {"before": "object", "after": "object", "note": "string", "adminEmail": "string"}},
+      "response": {"auditId": "string", "recorded": "boolean"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "resource-exhausted", "internal", "unavailable"]
+    },
+    "adminSetFeatureLock": {
+      "request": {"required": {"featureKey": "string", "locked": "boolean"}, "optional": {"reason": "development|unavailable|maintenance|restricted", "message": "string", "adminEmail": "string"}},
+      "response": {"featureKey": "string", "locked": "boolean"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "resource-exhausted", "internal", "unavailable"]
+    },
+    "adminUpdateDiagnosticStatus": {
+      "request": {"required": {"reportId": "string", "signature": "string", "status": "string"}, "optional": {"statusHistoryJson": "string|object[]", "note": "string", "adminEmail": "string"}},
+      "response": {"reportId": "string", "status": "string", "statusHistory": "object[]"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "not-found", "resource-exhausted", "internal", "unavailable"]
+    },
+    "adminSaveDiagnosticDiagnosis": {
+      "request": {"required": {"reportId": "string", "aiDiagnosisJson": "string|object"}, "optional": {}},
+      "response": {"reportId": "string", "saved": "boolean"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "not-found", "resource-exhausted", "internal", "unavailable"]
+    },
+    "adminSendDiagnosticSupportMessage": {
+      "request": {"required": {"messageId": "string", "userId": "string", "reportId": "string", "title": "string", "message": "string", "channel": "in_app|push|email|both"}, "optional": {"adminEmail": "string"}},
+      "response": {"reportId": "string", "messageId": "string", "uid": "string", "notificationId": "string", "sent": "boolean", "duplicate": "boolean"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "failed-precondition", "not-found", "already-exists", "resource-exhausted", "internal", "unavailable"]
+    },
+    "submitDiagnosticReport": {
+      "request": {"required": {"report": "object"}, "optional": {"userId": "string", "signature": "string", "reportId": "string", "idempotencyKey": "string"}},
+      "response": {"reportId": "string", "signature": "string", "submitted": "boolean", "duplicate": "boolean"},
+      "errors": ["unauthenticated", "invalid-argument", "permission-denied", "already-exists", "resource-exhausted", "internal", "unavailable"]
+    },
+    "getMyReferralInfo": {
+      "request": {"required": {}, "optional": {}},
+      "response": {"referralCode": "string", "rewardTokens": "positiveInteger", "referralBalance": "nonNegativeInteger", "rewardedReferralsCount": "integer", "pendingReferralsCount": "integer"},
+      "errors": ["unauthenticated", "failed-precondition", "resource-exhausted", "internal", "unavailable"]
+    },
+    "applyReferralCode": {
+      "request": {"required": {"referralCode": "string"}, "optional": {}},
+      "response": {"applied": "boolean", "status": "pending|rewarded", "rewardTokens": "positiveInteger", "duplicate": "boolean"},
+      "errors": ["unauthenticated", "invalid-argument", "failed-precondition", "not-found", "already-exists", "resource-exhausted", "internal", "unavailable"]
+    }
+  }
+}

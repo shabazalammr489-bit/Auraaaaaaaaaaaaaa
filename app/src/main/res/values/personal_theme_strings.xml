@@ -1,0 +1,23 @@
+<resources>
+    <string name="theme_custom_title">Your palettes</string>
+    <string name="theme_custom_add">Create palette</string>
+    <string name="theme_custom_edit">Edit palette</string>
+    <string name="theme_custom_name">Palette name</string>
+    <string name="theme_custom_default">My palette</string>
+    <string name="theme_custom_hint">Choose your colors. Material creates readable light and dark shades.</string>
+    <string name="theme_custom_main">Main</string>
+    <string name="theme_custom_accent">Accent</string>
+    <string name="theme_custom_highlight">Highlight</string>
+    <string name="theme_custom_hex">Hex color</string>
+    <string name="theme_custom_invalid_hex">Enter six hex digits, such as 6750A4.</string>
+    <string name="theme_custom_hue">Hue</string>
+    <string name="theme_custom_saturation">Saturation</string>
+    <string name="theme_custom_brightness">Brightness</string>
+    <string name="theme_custom_automatic">Reset accent colors</string>
+    <string name="theme_custom_save">Save and apply</string>
+    <string name="theme_custom_limit">You have 24 palettes. Edit or remove one to create another.</string>
+    <string name="theme_custom_delete">Delete palette</string>
+    <string name="theme_custom_delete_message">Remove this saved palette? The app will return to its selected preset if this palette is active.</string>
+    <string name="theme_custom_preview">Palette preview</string>
+    <string name="theme_color_area">Color area</string>
+</resources>

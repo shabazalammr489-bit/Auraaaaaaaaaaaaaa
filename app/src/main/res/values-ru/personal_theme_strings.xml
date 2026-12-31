@@ -1,0 +1,23 @@
+<resources>
+    <string name="theme_custom_title">Ваши палитры</string>
+    <string name="theme_custom_add">Создать палитру</string>
+    <string name="theme_custom_edit">Изменить палитру</string>
+    <string name="theme_custom_name">Название палитры</string>
+    <string name="theme_custom_default">Моя палитра</string>
+    <string name="theme_custom_hint">Выберите свои цвета. Material создаёт читаемые светлые и тёмные оттенки.</string>
+    <string name="theme_custom_main">Основной</string>
+    <string name="theme_custom_accent">Акцент</string>
+    <string name="theme_custom_highlight">Выделение</string>
+    <string name="theme_custom_hex">Цвет в HEX</string>
+    <string name="theme_custom_invalid_hex">Введите шесть шестнадцатеричных цифр, например 6750A4.</string>
+    <string name="theme_custom_hue">Тон</string>
+    <string name="theme_custom_saturation">Насыщенность</string>
+    <string name="theme_custom_brightness">Яркость</string>
+    <string name="theme_custom_automatic">Сбросить цвета акцентов</string>
+    <string name="theme_custom_save">Сохранить и применить</string>
+    <string name="theme_custom_limit">У вас 24 палитры. Измените или удалите одну, чтобы создать новую.</string>
+    <string name="theme_custom_delete">Удалить палитру</string>
+    <string name="theme_custom_delete_message">Убрать эту сохранённую палитру? Приложение вернётся к выбранной предустановке, если эта палитра активна.</string>
+    <string name="theme_custom_preview">Предпросмотр палитры</string>
+    <string name="theme_color_area">Область цвета</string>
+</resources>

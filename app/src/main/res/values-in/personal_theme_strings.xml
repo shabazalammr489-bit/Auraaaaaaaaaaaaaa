@@ -1,0 +1,23 @@
+<resources>
+    <string name="theme_custom_title">Palet Anda</string>
+    <string name="theme_custom_add">Buat palet</string>
+    <string name="theme_custom_edit">Edit palet</string>
+    <string name="theme_custom_name">Nama palet</string>
+    <string name="theme_custom_default">Palet saya</string>
+    <string name="theme_custom_hint">Pilih warna Anda. Material membuat gradasi terang dan gelap yang mudah dibaca.</string>
+    <string name="theme_custom_main">Utama</string>
+    <string name="theme_custom_accent">Aksen</string>
+    <string name="theme_custom_highlight">Sorotan</string>
+    <string name="theme_custom_hex">Warna heks</string>
+    <string name="theme_custom_invalid_hex">Masukkan enam digit heksadesimal, misalnya 6750A4.</string>
+    <string name="theme_custom_hue">Rona</string>
+    <string name="theme_custom_saturation">Saturasi</string>
+    <string name="theme_custom_brightness">Kecerahan</string>
+    <string name="theme_custom_automatic">Atur ulang warna aksen</string>
+    <string name="theme_custom_save">Simpan dan terapkan</string>
+    <string name="theme_custom_limit">Anda punya 24 palet. Edit atau hapus satu untuk membuat lagi.</string>
+    <string name="theme_custom_delete">Hapus palet</string>
+    <string name="theme_custom_delete_message">Hapus palet tersimpan ini? Aplikasi akan kembali ke prasetel yang dipilih jika palet ini aktif.</string>
+    <string name="theme_custom_preview">Pratinjau palet</string>
+    <string name="theme_color_area">Area warna</string>
+</resources>

@@ -1,0 +1,18 @@
+{
+  "functions": {
+    "source": "functions",
+    "runtime": "nodejs22"
+  },
+  "database": {
+    "rules": "app/database.rules.json"
+  },
+  "storage": {
+    "rules": "app/storage.rules"
+  },
+  "emulators": {
+    "database": {
+      "port": 9000
+    },
+    "singleProjectMode": true
+  }
+}

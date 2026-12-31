@@ -1,0 +1,23 @@
+<resources>
+    <string name="theme_custom_title">ඔබේ පුවරු</string>
+    <string name="theme_custom_add">පුවරුවක් සාදන්න</string>
+    <string name="theme_custom_edit">පුවරුව සංස්කරණය කරන්න</string>
+    <string name="theme_custom_name">පුවරු නම</string>
+    <string name="theme_custom_default">මගේ පුවරුව</string>
+    <string name="theme_custom_hint">ඔබේ වර්ණ තෝරන්න. Material කියවිය හැකි ලා සහ තද වර්ණ සාදයි.</string>
+    <string name="theme_custom_main">ප්‍රධාන</string>
+    <string name="theme_custom_accent">උද්දීපනය</string>
+    <string name="theme_custom_highlight">ඉස්මතු කිරීම</string>
+    <string name="theme_custom_hex">Hex වර්ණය</string>
+    <string name="theme_custom_invalid_hex">Hex ඉලක්කම් හයක් ඇතුළත් කරන්න, උදා 6750A4.</string>
+    <string name="theme_custom_hue">වර්ණය</string>
+    <string name="theme_custom_saturation">සන්තෘප්තිය</string>
+    <string name="theme_custom_brightness">දීප්තිය</string>
+    <string name="theme_custom_automatic">උද්දීපන වර්ණ යළි සකසන්න</string>
+    <string name="theme_custom_save">සුරකින්න සහ යොදන්න</string>
+    <string name="theme_custom_limit">ඔබට පුවරු 24ක් ඇත. තවත් එකක් සෑදීමට එකක් සංස්කරණය කරන්න හෝ ඉවත් කරන්න.</string>
+    <string name="theme_custom_delete">පුවරුව මකන්න</string>
+    <string name="theme_custom_delete_message">මෙම සුරැකි පුවරුව ඉවත් කරන්නද? මෙම පුවරුව සක්‍රීය නම් යෙදුම තෝරාගත් පෙර සැකසුමට ආපසු යයි.</string>
+    <string name="theme_custom_preview">පුවරු පෙරදසුන</string>
+    <string name="theme_color_area">වර්ණ ප්‍රදේශය</string>
+</resources>

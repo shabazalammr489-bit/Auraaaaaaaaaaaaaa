@@ -1,0 +1,23 @@
+<resources>
+    <string name="theme_custom_title">لوحاتك</string>
+    <string name="theme_custom_add">إنشاء لوحة</string>
+    <string name="theme_custom_edit">تعديل لوحة</string>
+    <string name="theme_custom_name">اسم اللوحة</string>
+    <string name="theme_custom_default">لوحتي</string>
+    <string name="theme_custom_hint">اختر ألوانك. ينشئ Material درجات فاتحة وداكنة مقروءة.</string>
+    <string name="theme_custom_main">رئيسي</string>
+    <string name="theme_custom_accent">لون التمييز</string>
+    <string name="theme_custom_highlight">الإبراز</string>
+    <string name="theme_custom_hex">لون سداسي عشري</string>
+    <string name="theme_custom_invalid_hex">أدخل ستة أرقام سداسية عشرية، مثل 6750A4.</string>
+    <string name="theme_custom_hue">درجة اللون</string>
+    <string name="theme_custom_saturation">التشبع</string>
+    <string name="theme_custom_brightness">السطوع</string>
+    <string name="theme_custom_automatic">إعادة تعيين ألوان التمييز</string>
+    <string name="theme_custom_save">حفظ وتطبيق</string>
+    <string name="theme_custom_limit">لديك 24 لوحة. عدّل لوحة أو احذفها لإنشاء أخرى.</string>
+    <string name="theme_custom_delete">حذف لوحة</string>
+    <string name="theme_custom_delete_message">إزالة هذه اللوحة المحفوظة؟ سيعود التطبيق إلى المجموعة المحددة إذا كانت هذه اللوحة نشطة.</string>
+    <string name="theme_custom_preview">معاينة اللوحة</string>
+    <string name="theme_color_area">منطقة اللون</string>
+</resources>

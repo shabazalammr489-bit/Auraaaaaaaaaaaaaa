@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_custom_title">"Paletleriniz"</string>
+    <string name="theme_custom_add">"Palet oluştur"</string>
+    <string name="theme_custom_edit">"Paleti düzenle"</string>
+    <string name="theme_custom_name">"Palet adı"</string>
+    <string name="theme_custom_default">"Benim paletim"</string>
+    <string name="theme_custom_hint">"Renklerinizi seçin. Material okunabilir açık ve koyu gölgeler oluşturur."</string>
+    <string name="theme_custom_main">"Ana renk"</string>
+    <string name="theme_custom_accent">"Vurgu rengi"</string>
+    <string name="theme_custom_highlight">"Vurgula"</string>
+    <string name="theme_custom_hex">"Altıgen renk"</string>
+    <string name="theme_custom_invalid_hex">"6750A4 gibi altı onaltılık rakam girin."</string>
+    <string name="theme_custom_hue">"Renk tonu"</string>
+    <string name="theme_custom_saturation">"Doygunluk"</string>
+    <string name="theme_custom_brightness">"Parlaklık"</string>
+    <string name="theme_custom_automatic">"Vurgulu renkleri sıfırla"</string>
+    <string name="theme_custom_save">"Kaydet ve uygula"</string>
+    <string name="theme_custom_limit">"24 paletiniz var. Başka bir tane oluşturmak için birini düzenleyin veya kaldırın."</string>
+    <string name="theme_custom_delete">"Paleti sil"</string>
+    <string name="theme_custom_delete_message">"Bu kayıtlı palet kaldırılsın mı? Bu palet etkinse uygulama seçilen ön ayara geri döner."</string>
+    <string name="theme_custom_preview">"Palet önizlemesi"</string>
+    <string name="theme_color_area">"Renk alanı"</string>
+</resources>

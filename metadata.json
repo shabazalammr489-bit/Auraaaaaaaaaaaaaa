@@ -1,0 +1,6 @@
+{
+  "name": "Aura AI",
+  "description": "Aura AI v1.0 Android assistant workspace preview",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

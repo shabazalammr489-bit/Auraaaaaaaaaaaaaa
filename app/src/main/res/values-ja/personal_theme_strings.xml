@@ -1,0 +1,23 @@
+<resources>
+    <string name="theme_custom_title">パレット</string>
+    <string name="theme_custom_add">パレットを作成</string>
+    <string name="theme_custom_edit">パレットを編集</string>
+    <string name="theme_custom_name">パレット名</string>
+    <string name="theme_custom_default">マイパレット</string>
+    <string name="theme_custom_hint">好きな色を選べます。Material が読みやすい明暗の色合いを作ります。</string>
+    <string name="theme_custom_main">メイン</string>
+    <string name="theme_custom_accent">アクセント</string>
+    <string name="theme_custom_highlight">ハイライト</string>
+    <string name="theme_custom_hex">16 進数カラー</string>
+    <string name="theme_custom_invalid_hex">16 進数 6 桁を入力してください（例: 6750A4）。</string>
+    <string name="theme_custom_hue">色相</string>
+    <string name="theme_custom_saturation">彩度</string>
+    <string name="theme_custom_brightness">明るさ</string>
+    <string name="theme_custom_automatic">アクセント色をリセット</string>
+    <string name="theme_custom_save">保存して適用</string>
+    <string name="theme_custom_limit">パレットは 24 個です。別のパレットを作るには、既存のものを編集するか削除してください。</string>
+    <string name="theme_custom_delete">パレットを削除</string>
+    <string name="theme_custom_delete_message">保存したパレットを削除しますか？このパレットが有効な場合、アプリは選択済みのプリセットに戻ります。</string>
+    <string name="theme_custom_preview">パレットのプレビュー</string>
+    <string name="theme_color_area">色の範囲</string>
+</resources>

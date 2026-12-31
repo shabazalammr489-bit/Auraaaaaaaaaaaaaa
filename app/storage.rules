@@ -1,0 +1,59 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email == "mrshabazalam123@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
+
+    function isSafeContentType() {
+      return request.resource.contentType == null || (
+        !request.resource.contentType.matches('.*(html|javascript|ecmascript|x-msdownload|x-sh|x-csh|x-executable|svg\\+xml).*')
+      );
+    }
+
+    match /support_attachments/{conversationId}/{messageId}/{fileName} {
+      allow read: if isSignedIn() && (request.auth.uid == conversationId || isAdmin());
+
+      allow write: if isSignedIn()
+        && (
+          isAdmin()
+          || (
+            request.auth.uid == conversationId
+            && request.resource != null
+            && request.resource.size > 0
+            && request.resource.size <= 25 * 1024 * 1024
+            && isSafeContentType()
+          )
+        );
+
+      allow delete: if isSignedIn() && (isAdmin() || request.auth.uid == conversationId);
+    }
+
+    match /app_releases/{releaseId}/{fileName} {
+      allow read: if isSignedIn();
+
+      allow create, update: if isAdmin()
+        && request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 512 * 1024 * 1024
+        && fileName.matches('.*\\.apk$')
+        && (
+          request.resource.contentType == 'application/vnd.android.package-archive'
+          || request.resource.contentType == 'application/octet-stream'
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

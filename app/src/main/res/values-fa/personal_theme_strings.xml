@@ -1,0 +1,23 @@
+<resources>
+    <string name="theme_custom_title">پالت‌های شما</string>
+    <string name="theme_custom_add">ساخت پالت</string>
+    <string name="theme_custom_edit">ویرایش پالت</string>
+    <string name="theme_custom_name">نام پالت</string>
+    <string name="theme_custom_default">پالت من</string>
+    <string name="theme_custom_hint">رنگ‌های خود را انتخاب کنید. Material سایه‌های روشن و تاریک خوانا می‌سازد.</string>
+    <string name="theme_custom_main">اصلی</string>
+    <string name="theme_custom_accent">رنگ تأکید</string>
+    <string name="theme_custom_highlight">برجسته‌سازی</string>
+    <string name="theme_custom_hex">رنگ شانزده‌دهی</string>
+    <string name="theme_custom_invalid_hex">شش رقم شانزده‌دهی وارد کنید، مانند 6750A4.</string>
+    <string name="theme_custom_hue">فام</string>
+    <string name="theme_custom_saturation">اشباع</string>
+    <string name="theme_custom_brightness">روشنایی</string>
+    <string name="theme_custom_automatic">بازنشانی رنگ‌های تأکید</string>
+    <string name="theme_custom_save">ذخیره و اعمال</string>
+    <string name="theme_custom_limit">۲۴ پالت دارید. برای ساختن پالت دیگری، یکی را ویرایش یا حذف کنید.</string>
+    <string name="theme_custom_delete">حذف پالت</string>
+    <string name="theme_custom_delete_message">این پالت ذخیره‌شده حذف شود؟ اگر این پالت فعال باشد، برنامه به پیش‌فرض انتخاب‌شده برمی‌گردد.</string>
+    <string name="theme_custom_preview">پیش‌نمایش پالت</string>
+    <string name="theme_color_area">ناحیه رنگ</string>
+</resources>

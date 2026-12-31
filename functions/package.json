@@ -1,0 +1,24 @@
+{
+  "name": "aura-admin-functions",
+  "private": true,
+  "description": "Trusted server-side administration and approval workflows for Aura AI",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "test:rules": "npx --yes firebase-tools@16.0.1 --config ../firebase.json emulators:exec --only database --project demo-aura-rtdb-test \"node --test emulator-tests/rtdb-rules-emulator.js\"",
+    "lint": "node --check index.js && node --check src/domain.js && node --check src/firebase-contract.js && node --check src/rtdb-store.js && node --check src/wallet.js && node --check scripts/migrate-admin-system.js",
+    "contract:check": "node ../contract/generate-kotlin-contract.js --check",
+    "migrate:admin-firestore-to-rtdb": "node scripts/migrate-admin-system.js"
+  },
+  "dependencies": {
+    "firebase-admin": "14.7.0",
+    "firebase-functions": "7.4.1"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.5.1"
+  }
+}
