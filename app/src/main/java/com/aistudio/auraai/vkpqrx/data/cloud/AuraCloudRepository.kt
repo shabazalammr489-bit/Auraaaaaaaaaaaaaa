@@ -636,7 +636,7 @@ class AuraCloudRepository {
                     totalAdminGranted = wallet.longValue("totalAdminGranted") ?: 0L,
                     totalAdminDeducted = wallet.longValue("totalAdminDeducted") ?: 0L,
                 )
-            ),
+            },
             riskScore = (longValue("riskScore") ?: 0L).toInt(),
             riskFlags = (this["riskFlags"] as? List<*>)?.mapNotNull { it as? String }.orEmpty(),
         )

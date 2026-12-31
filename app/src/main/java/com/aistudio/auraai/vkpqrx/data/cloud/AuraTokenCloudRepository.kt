@@ -42,7 +42,7 @@ class AuraTokenCloudRepository internal constructor(
 
     private suspend fun call(name: String, data: Map<String, Any?>): Map<String, Any?> {
         require(name in FirebaseContract.Callables.ALL) { "Callable $name is not in the Firebase contract." }
-        val result = functions.getHttpsCallable(name).call(data).await().data
+        val result = functions.getHttpsCallable(name).call(data).await().getData()
         return result.asStringMap()
             ?: error("Callable $name returned an invalid response.")
     }
