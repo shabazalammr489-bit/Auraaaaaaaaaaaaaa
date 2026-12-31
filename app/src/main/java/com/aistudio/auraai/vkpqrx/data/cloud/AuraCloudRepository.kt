@@ -314,20 +314,12 @@ class AuraCloudRepository {
         val day = java.time.Instant.ofEpochMilli(event.createdAt)
             .atZone(java.time.ZoneOffset.UTC).toLocalDate().toString()
         val eventRef = AuraRealtimeDatabase.reference("usageEvents/$eventId")
-        val transaction = eventRef.runTransaction(object : com.google.firebase.database.Transaction.Handler {
-            override fun doTransaction(currentData: com.google.firebase.database.MutableData): com.google.firebase.database.Transaction.Result {
-                if (currentData.exists()) return com.google.firebase.database.Transaction.abort()
-                currentData.value = data
-                return com.google.firebase.database.Transaction.success(currentData)
-            }
-
-            override fun onComplete(
-                error: com.google.firebase.database.DatabaseError?,
-                committed: Boolean,
-                currentData: com.google.firebase.database.DataSnapshot?,
-            ) = Unit
-        }).await()
-        if (transaction.committed) {
+        val committed = AuraRealtimeDatabase.transact(eventRef) { currentData ->
+            if (currentData.value != null) return@transact com.google.firebase.database.Transaction.abort()
+            currentData.value = data
+            com.google.firebase.database.Transaction.success(currentData)
+        }
+        if (committed) {
             incrementCounters(FirebaseContract.Paths.user(event.uid), totals)
             AuraRealtimeDatabase.write(FirebaseContract.Paths.user(event.uid), mapOf("lastUsageAt" to ServerValue.TIMESTAMP))
             incrementCounters(
@@ -342,8 +334,6 @@ class AuraCloudRepository {
         }
 
         // Atomically consume from 3-bucket wallet (Free -> Bonus -> Paid) with idempotency
-        val idempotencyKey = requestId?.takeIf { it.isNotBlank() }
-            ?: "${event.uid}_${event.createdAt}_${event.model}"
         if (event.totalTokens > 0L && event.status != "failed") {
             AuraTokenCloudRepository().consumeTokensIdempotent(
                 requestId = idempotencyKey,
@@ -404,20 +394,11 @@ class AuraCloudRepository {
     private suspend fun incrementCounters(path: String, amounts: Map<String, Any>) {
         for ((key, rawAmount) in amounts) {
             val amount = (rawAmount as Number).toLong()
-            AuraRealtimeDatabase.reference("$path/$key")
-                .runTransaction(object : com.google.firebase.database.Transaction.Handler {
-                    override fun doTransaction(currentData: com.google.firebase.database.MutableData): com.google.firebase.database.Transaction.Result {
-                        val current = (currentData.value as? Number)?.toLong() ?: 0L
-                        currentData.value = current + amount
-                        return com.google.firebase.database.Transaction.success(currentData)
-                    }
-
-                    override fun onComplete(
-                        error: com.google.firebase.database.DatabaseError?,
-                        committed: Boolean,
-                        currentData: com.google.firebase.database.DataSnapshot?,
-                    ) = Unit
-                }).await()
+            AuraRealtimeDatabase.transact(AuraRealtimeDatabase.reference("$path/$key")) { currentData ->
+                val current = (currentData.value as? Number)?.toLong() ?: 0L
+                currentData.value = current + amount
+                com.google.firebase.database.Transaction.success(currentData)
+            }
         }
     }
 

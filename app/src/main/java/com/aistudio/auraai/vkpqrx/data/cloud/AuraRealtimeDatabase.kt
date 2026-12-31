@@ -4,11 +4,16 @@ import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.DatabaseReference
+import com.google.firebase.database.MutableData
+import com.google.firebase.database.Transaction
 import com.google.firebase.database.ValueEventListener
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.tasks.await
+import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
 
 /**
  * Shared Realtime Database access for feature data.
@@ -65,6 +70,21 @@ internal object AuraRealtimeDatabase {
 
     suspend fun updateMultiPath(updates: Map<String, Any?>) {
         database.reference.updateChildren(updates).await()
+    }
+
+    suspend fun transact(
+        reference: DatabaseReference,
+        update: (MutableData) -> Transaction.Result,
+    ): Boolean = suspendCancellableCoroutine { continuation ->
+        reference.runTransaction(object : Transaction.Handler {
+            override fun doTransaction(currentData: MutableData): Transaction.Result = update(currentData)
+
+            override fun onComplete(error: DatabaseError?, committed: Boolean, currentData: DataSnapshot?) {
+                if (!continuation.isActive) return
+                if (error != null) continuation.resumeWithException(error.toException())
+                else continuation.resume(committed)
+            }
+        })
     }
 
     fun observeSnapshot(path: String): Flow<DataSnapshot> = callbackFlow {

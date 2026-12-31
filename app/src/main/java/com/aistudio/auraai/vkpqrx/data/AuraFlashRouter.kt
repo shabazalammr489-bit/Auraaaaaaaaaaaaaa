@@ -1,10 +1,8 @@
 package Shabaz.aura.ai.data
 
 import Shabaz.aura.ai.data.cloud.FirebaseContract
+import Shabaz.aura.ai.data.cloud.AuraRealtimeDatabase
 import android.util.Log
-import com.google.firebase.database.DataSnapshot
-import com.google.firebase.database.DatabaseError
-import com.google.firebase.database.MutableData
 import com.google.firebase.database.Transaction
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -14,7 +12,6 @@ import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.longOrNull
-import kotlinx.coroutines.tasks.await
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.concurrent.ConcurrentHashMap
@@ -384,21 +381,18 @@ object AuraFlashUsage {
     }
 
     private suspend fun increment(path: String, amounts: Map<String, Long>) {
-        AuraRealtimeDatabase.reference(path).runTransaction(object : Transaction.Handler {
-            override fun doTransaction(currentData: MutableData): Transaction.Result {
-                val old = currentData.value as? Map<*, *> ?: emptyMap<Any?, Any?>()
-                val updated = old.entries.mapNotNull { (key, value) ->
-                    (key as? String)?.let { it to value }
-                }.toMutableMap()
-                amounts.forEach { (key, amount) ->
-                    updated[key] = ((updated[key] as? Number)?.toLong() ?: 0L) + amount
-                }
-                currentData.value = updated
-                return Transaction.success(currentData)
+        AuraRealtimeDatabase.transact(AuraRealtimeDatabase.reference(path)) { currentData ->
+            val old = currentData.value as? Map<*, *> ?: emptyMap<Any?, Any?>()
+            val updated = old.entries.mapNotNull { (key, value) ->
+                (key as? String)?.let { it to value }
             }
-
-            override fun onComplete(error: DatabaseError?, committed: Boolean, currentData: DataSnapshot?) = Unit
-        }).await()
+                .toMutableMap()
+            amounts.forEach { (key, amount) ->
+                updated[key] = ((updated[key] as? Number)?.toLong() ?: 0L) + amount
+            }
+            currentData.value = updated
+            Transaction.success(currentData)
+        }
     }
 }
 
